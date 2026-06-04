@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { buildApiBase } from '../utils/api'
+import { Footer } from '../components/recipe-card/Footer'
 
 type DashboardPageProps = {
   email: string
@@ -9,11 +10,13 @@ type DashboardPageProps = {
 const apiBase = buildApiBase(import.meta.env.VITE_API_URL)
 
 export function DashboardPage({ email, onBackToLanding }: DashboardPageProps) {
-  const [titolo, setTitolo] = useState('')
+  const [nomecognome, setNomeCognome] = useState('')
   const [categoria, setCategoria] = useState('')
+  const [città, setCittà] = useState('')
+  const [nomeanimale, setnomeanimale] = useState('')
+  const [tipoabitazione, setTipoAbitazione] = useState('')
   const [descrizione, setDescrizione] = useState('')
-  const [autore, setAutore] = useState('')
-  const [emailEvento, setEmailEvento] = useState(email)
+  const [emailEvento, setEmail] = useState(email)
   const [loading, setLoading] = useState(false)
   const [messaggio, setMessaggio] = useState('')
   const [errore, setErrore] = useState('')
@@ -25,15 +28,17 @@ export function DashboardPage({ email, onBackToLanding }: DashboardPageProps) {
     setErrore('')
 
     try {
-      const response = await fetch(`${apiBase}/eventi`, {
+      const response = await fetch(`${apiBase}/richieste-adozione`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          titolo,
+          nomecognome,
           categoria,
+          città,
+          animale: nomeanimale,
+          email: email,
+          abitazione: tipoabitazione,
           descrizione,
-          autore,
-          email: emailEvento,
         }),
       })
 
@@ -44,11 +49,13 @@ export function DashboardPage({ email, onBackToLanding }: DashboardPageProps) {
 
       const body = await response.json()
       setMessaggio(body.message)
-      setTitolo('')
+      setNomeCognome('')
       setCategoria('')
+      setCittà('')
+      setnomeanimale('')
       setDescrizione('')
-      setAutore('')
-      setEmailEvento(email)
+      setTipoAbitazione('')
+      setEmail(email)
     } catch (err) {
       setErrore(err instanceof Error ? err.message : 'Errore di rete')
     } finally {
@@ -61,7 +68,7 @@ export function DashboardPage({ email, onBackToLanding }: DashboardPageProps) {
       <section className="card home-card">
         <header className="home-header">
           <div>
-            <h1>MODULO COMPILAZIONE</h1>
+            <h1>MODULO DI RICHIESTA ADOZIONE</h1>
             <p className="subtitle">
               Login effettuato con <strong>{email}</strong>
             </p>
@@ -72,7 +79,7 @@ export function DashboardPage({ email, onBackToLanding }: DashboardPageProps) {
         </header>
 
         <p className="placeholder-text">
-          Di seguito compila il modulo per suggerire un evento che vorresti vedere organizzato dal Comune!
+          Di seguito compila il modulo per richiedere l'adozione di uno dei nostri amici a quattro zampe. Il nostro team esaminerà la tua richiesta e ti contatterà al più presto per discutere i dettagli dell'adozione. Grazie per il tuo interesse nel dare una casa amorevole a uno dei nostri compagni!
         </p>
 
         {messaggio && <p className="success-message">{messaggio}</p>}
@@ -81,9 +88,9 @@ export function DashboardPage({ email, onBackToLanding }: DashboardPageProps) {
         <form onSubmit={handleSubmit}>
           <input
             type="text"
-            placeholder="Titolo dell'evento"
-            value={titolo}
-            onChange={(e) => setTitolo(e.target.value)}
+            placeholder="Nome e Cognome"
+            value={nomecognome}
+            onChange={(e) => setNomeCognome(e.target.value)}
             required
           />
           <input
@@ -95,30 +102,46 @@ export function DashboardPage({ email, onBackToLanding }: DashboardPageProps) {
           />
           <input
             type="text"
-            placeholder="Descrizione dell'evento"
-            value={descrizione}
-            onChange={(e) => setDescrizione(e.target.value)}
+            placeholder="Città di residenza"
+            value={città}
+            onChange={(e) => setCittà(e.target.value)}
             required
           />
           <input
             type="text"
-            placeholder="Autore"
-            value={autore}
-            onChange={(e) => setAutore(e.target.value)}
+            placeholder="Nome dell'animale"
+            value={nomeanimale}
+            onChange={(e) => setnomeanimale(e.target.value)}
             required
           />
           <input
             type="email"
             placeholder="Email"
             value={emailEvento}
-            onChange={(e) => setEmailEvento(e.target.value)}
+            onChange={(e) => setEmail(e.target.value)}
             required
           />
+          <input
+            type="text"
+            placeholder="Tipo di Abitazione"
+            value={tipoabitazione}
+            onChange={(e) => setTipoAbitazione(e.target.value)}
+            required
+          />
+          <input
+            type="text"
+            placeholder="Descrizione"
+            value={descrizione}
+            onChange={(e) => setDescrizione(e.target.value)}
+            required
+          />
+
           <button type="submit" disabled={loading}>
             {loading ? 'Invio in corso...' : 'Invia form'}
           </button>
         </form>
       </section>
+      <Footer />
     </main>
   )
 }

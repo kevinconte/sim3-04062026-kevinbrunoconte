@@ -1,4 +1,4 @@
-package com.template.backend.evento;
+package com.template.backend.richiestaadozione;
 
 public enum StatoApprovazione {
   IN_ATTESA,

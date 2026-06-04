@@ -20,8 +20,7 @@ export function HeroSection({
   onPrimaryAction,
   secondaryActionLabel,
   onSecondaryAction,
-  imageUrl,
-  imageAlt = 'Immagine hero',
+
 }: HeroSectionProps) {
   return (
     <header className="hero-section">
@@ -30,7 +29,10 @@ export function HeroSection({
           <p className="hero-section__kicker">{kicker}</p>
           <h1 className="hero-section__title">{title}</h1>
           <p className="hero-section__description">{description}</p>
+          <div className="hero__visual" aria-hidden="true">
+            <div className="hero__orb hero__orb--main">🐶</div>
 
+          </div>
           <div className="hero-section__actions">
             <button type="button" onClick={onPrimaryAction}>
               {primaryActionLabel}
@@ -48,11 +50,7 @@ export function HeroSection({
           </div>
         </div>
 
-        {imageUrl && (
-          <div className="hero-section__media">
-            <img src={imageUrl} alt={imageAlt} loading="lazy" />
-          </div>
-        )}
+
       </div>
     </header>
   )

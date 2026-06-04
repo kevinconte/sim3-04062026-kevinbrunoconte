@@ -1,4 +1,4 @@
-package com.template.backend.evento;
+package com.template.backend.richiestaadozione;
 
 import jakarta.validation.Valid;
 import java.util.List;
@@ -12,31 +12,32 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/eventi")
-public class EventoSuggeritoController {
+@RequestMapping("/api/richieste-adozione")
+public class RichiestaAdozioneController {
 
-  private final EventoSuggeritoRepository repository;
+  private final RichiestaAdozioneRepository repository;
 
-  public EventoSuggeritoController(EventoSuggeritoRepository repository) {
+  public RichiestaAdozioneController(RichiestaAdozioneRepository repository) {
     this.repository = repository;
   }
 
   @PostMapping
-  public ResponseEntity<Map<String, String>> creaEvento(@Valid @RequestBody EventoSuggeritoRequest request) {
-    EventoSuggerito evento = new EventoSuggerito(
-        request.titolo(),
+  public ResponseEntity<Map<String, String>> creaEvento(@Valid @RequestBody RichiestaAdozioneRequest request) {
+    RichiestaAdozione evento = new RichiestaAdozione(
+        request.nomecognome(),
         request.categoria(),
         request.descrizione(),
-        request.autore(),
-        request.email()
-    );
+        request.città(),
+        request.email(),
+        request.abitazione(),
+        request.animale());
     repository.save(evento);
     return ResponseEntity.status(HttpStatus.CREATED)
-        .body(Map.of("message", "Evento suggerito inviato con successo"));
+        .body(Map.of("message", "Richiesta di adozione inviata con successo"));
   }
 
   @GetMapping
-  public List<EventoSuggerito> listaEventi() {
+  public List<RichiestaAdozione> listaEventi() {
     return repository.findAll();
   }
 }

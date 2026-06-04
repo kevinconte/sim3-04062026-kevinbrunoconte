@@ -1,5 +1,6 @@
 import type { FormEvent } from 'react'
 import { AuthForm } from '../components/auth/AuthForm'
+import { Footer } from '../components/recipe-card/Footer'
 
 type AuthPageProps = {
   view: 'login' | 'register'
@@ -76,6 +77,7 @@ export function AuthPage({
           </p>
         )}
       </section>
+      <Footer />
     </main>
   )
 }

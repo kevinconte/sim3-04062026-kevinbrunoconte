@@ -4,10 +4,12 @@ import {
 
 } from '../components/landing'
 import logo from '../assets/logo.png'
-import immagine1 from '../assets/immagine1.png'
-import immagine2 from '../assets/immagine2.png'
-import immagine3 from '../assets/immagine3.png'
+import immagine1 from '../assets/bobilcarlino.png'
+import immagine2 from '../assets/meticcio.png'
+import immagine3 from '../assets/maremmanolabrador.png'
 import { Footer } from '../components/recipe-card/Footer'
+import { StorySection } from '../pages/StorySection'
+import { WhySection } from '../pages/WhySection'
 
 
 
@@ -18,15 +20,15 @@ type LandingPageProps = {
 const technologyImageLinks = [
   {
     src: immagine2,
-    alt: 'festa della donna!'
+    alt: 'Il meticcio'
   },
   {
     src: immagine1,
-    alt: 'Una giornata alle maldive!',
+    alt: 'Bob il carlino',
   },
   {
     src: immagine3,
-    alt: 'Sosteniamo le scuole!',
+    alt: 'Maremmanolabrador',
 
   },
 ]
@@ -40,44 +42,43 @@ export function LandingPage({ onGoToAuth }: LandingPageProps) {
     document.getElementById('registration')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
+
   return (
     <main className="landing-page">
       <HeroSection
-        kicker="Eventi organizzazione Comune "
-        title="Benvenuto al portale degli eventi del Comune"
-        description="Un portale dedicato agli eventi organizzato dal comunue e alla sua raccolta di proposte"
-        primaryActionLabel="Suggerisci un evento!"
+        kicker="ZampaCasa"
+        title="Benevenuto/a su ZampaCasa!"
+        description="Un portale dedicato per salvare animali in difficoltà!"
+        primaryActionLabel="Compila il form e richiedi la disponibiltà di adozione!"
         onPrimaryAction={scrollToRegistration}
         imageUrl={logo}
 
       />
-
+      <StorySection />
+      <WhySection />
       <section className="landing-section">
-        <h2>II nostri eventi</h2>
+        <h2>Alcuni dei nostri compagni</h2>
         <div className="cards-grid">
 
           <article className="info-card">
-            <h3>Festa della donna!</h3>
-            <p>Categoria: Cibo</p>
-            <p>Descrizione: Un evento per celebrare la donna e le sue contribuzioni alla società.</p>
-            <p>Autore: Marco Polo</p>
-            <p>Email: marco.polo@gmail.com</p>
+            <h3>Berlino il meticcio</h3>
+            <p>Specie: meticcio</p>
+            <p>Età: 3 anni</p>
+            <p>Descrizione: Berlino è un animale gentile e fedele, che ama giocare e fare lunghe passeggiate.</p>
           </article>
 
           <article className="info-card">
-            <h3>Una giornata alle maldive!</h3>
-            <p>Categoria : Viaggio/cultura</p>
-            <p>Descrizione: Una giornata dedicata alla scoperta delle maldive e della sua cultura.</p>
-            <p>Autore: Galileo Galilei</p>
-            <p>Email: galileo.galilei@gmail.com</p>
+            <h3>Bob il carlino</h3>
+            <p>Specie: carlino</p>
+            <p>Età: 5 anni</p>
+            <p>Descrizione: Bob è un carlino dolce e affettuoso, alla ricerca di una famiglia amorevole che lo accolga.</p>
           </article>
 
           <article className="info-card">
-            <h3>Sosteniamo le scuole!</h3>
-            <p>Categoria: Educazione/cultura</p>
-            <p>Descrizione: Iniziative per supportare le scuole nella promozione di attività educative e culturali.</p>
-            <p>Autore: Giacomo Pierino</p>
-            <p>Email: giacomo.pierino@gmal.com</p>
+            <h3>Mario il labrador</h3>
+            <p>Specie: labrador</p>
+            <p>Età: 2 anni</p>
+            <p>Descrizione: Mario è un cane allegro e socievole, che ama correre e nuotare.</p>
           </article>
 
         </div>
@@ -92,7 +93,7 @@ export function LandingPage({ onGoToAuth }: LandingPageProps) {
 
 
       <section id="registration" className="landing-section">
-        <h2>Prima di proporci la tua idea , Accedi o registrati.</h2>
+        <h2>Vuoi adottare uno dei nostri compagni? , Accedi o registrati e compila il form nella tua area personale!.</h2>
         <p className="subtitle">
 
         </p>
